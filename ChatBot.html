@@ -30,12 +30,33 @@
         );
       }
 
+      function ChatMessages(){
+        const chatMessages = [
+          {
+            message: "Hello There",
+            sender: "user",
+            id: "Id1"
+          },
+          {
+            message: "Sup There",
+            sender: "robot",
+            id: "Id2"
+          }
+        ];
+        return (
+          <>
+            {chatMessages.map(({message, sender, id})=>(
+              <ChatMessage message={message} sender={sender} key={id} />
+            ))}
+          </>
+        );
+      }
+
       function App(){
         return (
           <>
             <ChatInput />
-            <ChatMessage message="Hello There" sender="user" />
-            <ChatMessage message="Sup There" sender="robot" />
+            <ChatMessages />
           </>
         );
       }
